@@ -1,0 +1,46 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "blendkit",
+  "version": "2.2.1",
+  "description": "Find, preview, download and use Blendkit assets through the local Blender add-on.",
+  "author": {
+    "name": "Local Studio"
+  },
+  "keywords": [
+    "Blender",
+    "Blendkit",
+    "BlenderKit",
+    "3D",
+    "models",
+    "materials",
+    "HDRI",
+    "assets",
+    "node groups"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Asset Bridge for Blendkit",
+        "shortDescription": "Use your full Blendkit library in Blender",
+        "longDescription": "Search the full catalog by default, including Full Plan assets covered by your subscription. Preview assets, check licenses, choose a resolution and place them in a new project or a running Blender scene. This independent integration uses the official Blendkit add-on for account access and downloads.",
+        "developerName": "Local Studio · Independent integration",
+        "category": "Design",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://www.blendkit.com/",
+        "brandColor": "#156DDF",
+        "composerIcon": "./assets/bridge.svg",
+        "logo": "./assets/blendkit-logo-color-black.png",
+        "logoDark": "./assets/blendkit-logo-color-white.png",
+        "screenshots": ["./assets/daylight.png"],
+        "defaultPrompt": [
+          "Find a weathered metal material and show me three previews.",
+          "Use my Full Plan to find a daylight HDRI and light my Blender scene.",
+          "Find a low-poly rock and bring it into a new Blender file."
+        ]
+      }
+    }
+  }
+}

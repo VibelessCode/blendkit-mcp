@@ -1,0 +1,625 @@
+[
+  {
+    "name": "blendkit_status",
+    "description": "Check real account access, Blender version, add-on version, cache location and supported types.",
+    "inputSchema": {
+      "properties": {},
+      "title": "blendkit_statusArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "blendkit_search",
+    "description": "Search one type across all tiers, including Full Plan. Use hdr for HDRI. Fast catalog results may have can_download=null for account-dependent assets. Check details or request verified_access for signed-in results, including private items. Use max_faces for models.",
+    "inputSchema": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "model",
+            "material",
+            "hdr",
+            "scene",
+            "brush",
+            "nodegroup",
+            "printable",
+            "addon"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "query": {
+          "default": "",
+          "maxLength": 160,
+          "title": "Query",
+          "type": "string"
+        },
+        "free_only": {
+          "default": false,
+          "title": "Free Only",
+          "type": "boolean"
+        },
+        "verified_access": {
+          "default": false,
+          "title": "Search through the signed-in Blender add-on",
+          "type": "boolean"
+        },
+        "license": {
+          "anyOf": [
+            {
+              "enum": [
+                "cc_zero",
+                "royalty_free"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License"
+        },
+        "category": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{1,90}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Category"
+        },
+        "max_faces": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Faces"
+        },
+        "order": {
+          "default": "_score",
+          "enum": [
+            "_score",
+            "-score",
+            "-created"
+          ],
+          "title": "Order",
+          "type": "string"
+        },
+        "limit": {
+          "default": 6,
+          "maximum": 24,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "page": {
+          "default": 1,
+          "maximum": 999,
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "blendkit_searchArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "blendkit_details",
+    "description": "Look up the exact asset by base UUID, with source, author, license, version ID and file options.",
+    "inputSchema": {
+      "properties": {
+        "asset_base_id": {
+          "format": "uuid",
+          "title": "Asset Base Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_base_id"
+      ],
+      "title": "blendkit_detailsArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "blendkit_preview",
+    "description": "Show the catalog preview as an image without downloading the full asset.",
+    "inputSchema": {
+      "properties": {
+        "asset_base_id": {
+          "format": "uuid",
+          "title": "Asset Base Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_base_id"
+      ],
+      "title": "blendkit_previewArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "blendkit_download",
+    "description": "Download any entitled asset, including Full Plan, into the official library. Returns path, license and actual resolution (closest available). Optional version pin and size cap in MiB. Archives stay unopened. No purchases.",
+    "inputSchema": {
+      "properties": {
+        "asset_base_id": {
+          "format": "uuid",
+          "title": "Asset Base Id",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "2k",
+          "enum": [
+            "original",
+            "512",
+            "1k",
+            "2k",
+            "4k",
+            "8k"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "free_only": {
+          "default": false,
+          "title": "Free Only",
+          "type": "boolean"
+        },
+        "max_mb": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Mb"
+        },
+        "version_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version Id"
+        }
+      },
+      "required": [
+        "asset_base_id"
+      ],
+      "title": "blendkit_downloadArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "blendkit_job",
+    "description": "Poll a running download, build or live import in this session. Collect the result once complete.",
+    "inputSchema": {
+      "properties": {
+        "job_id": {
+          "format": "uuid",
+          "title": "Job Id",
+          "type": "string"
+        },
+        "wait_seconds": {
+          "default": 15,
+          "maximum": 30,
+          "minimum": 0,
+          "title": "Wait Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "job_id"
+      ],
+      "title": "blendkit_jobArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "blendkit_local",
+    "description": "Find already downloaded files offline, including files cached before this plugin was installed.",
+    "inputSchema": {
+      "properties": {
+        "query": {
+          "default": "",
+          "maxLength": 160,
+          "title": "Query",
+          "type": "string"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "model",
+                "material",
+                "hdr",
+                "scene",
+                "brush",
+                "nodegroup",
+                "printable",
+                "addon"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kind"
+        },
+        "limit": {
+          "default": 12,
+          "maximum": 24,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "offset": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Offset",
+          "type": "integer"
+        }
+      },
+      "title": "blendkit_localArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "blendkit_build",
+    "description": "Create a new .blend project from cached assets or a copy of a source .blend. Import in order. Put a scene first, then models, then targeted materials and HDR lighting. Returns a new path, never overwrites the source.",
+    "inputSchema": {
+      "$defs": {
+        "Placement": {
+          "additionalProperties": false,
+          "description": "One downloaded asset. Paths must be in the user's Blendkit library.",
+          "properties": {
+            "path": {
+              "maxLength": 2000,
+              "minLength": 1,
+              "title": "Path",
+              "type": "string"
+            },
+            "target": {
+              "anyOf": [
+                {
+                  "maxLength": 160,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Mesh name for material assignment or geometry modifier",
+              "title": "Target"
+            },
+            "slot": {
+              "default": 0,
+              "description": "Material slot, zero based",
+              "maximum": 32767,
+              "minimum": 0,
+              "title": "Slot",
+              "type": "integer"
+            },
+            "displacement": {
+              "default": "original",
+              "description": "Use bump for materials whose displacement would distort small meshes",
+              "enum": [
+                "original",
+                "bump"
+              ],
+              "title": "Displacement",
+              "type": "string"
+            },
+            "datablock": {
+              "anyOf": [
+                {
+                  "maxLength": 160,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Exact library name if multiple blocks exist",
+              "title": "Datablock"
+            },
+            "location": {
+              "default": [
+                0,
+                0,
+                0
+              ],
+              "description": "XYZ for models",
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "title": "Location",
+              "type": "array"
+            },
+            "rotation_z": {
+              "default": 0,
+              "description": "Degrees for model or HDRI",
+              "title": "Rotation Z",
+              "type": "number"
+            },
+            "scale": {
+              "default": 1,
+              "description": "Uniform model scale",
+              "exclusiveMinimum": 0,
+              "title": "Scale",
+              "type": "number"
+            },
+            "strength": {
+              "default": 1,
+              "description": "HDRI intensity",
+              "minimum": 0,
+              "title": "Strength",
+              "type": "number"
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "title": "Placement",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Placement"
+          },
+          "maxItems": 25,
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "title": "blendkit_buildArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "blendkit_instances",
+    "description": "List running Blender instances available to the local Blender bridge. Use the intended PID for live import.",
+    "inputSchema": {
+      "properties": {},
+      "title": "blendkit_instancesArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "blendkit_import_live",
+    "description": "Edit a specific running Blender via rust-blender-mcp. Can assign a material slot or replace the world. Scenes append separately. Does not save. Use blendkit_build for a new file.",
+    "inputSchema": {
+      "$defs": {
+        "Placement": {
+          "additionalProperties": false,
+          "description": "One downloaded asset. Paths must be in the user's Blendkit library.",
+          "properties": {
+            "path": {
+              "maxLength": 2000,
+              "minLength": 1,
+              "title": "Path",
+              "type": "string"
+            },
+            "target": {
+              "anyOf": [
+                {
+                  "maxLength": 160,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Mesh name for material assignment or geometry modifier",
+              "title": "Target"
+            },
+            "slot": {
+              "default": 0,
+              "description": "Material slot, zero based",
+              "maximum": 32767,
+              "minimum": 0,
+              "title": "Slot",
+              "type": "integer"
+            },
+            "displacement": {
+              "default": "original",
+              "description": "Use bump for materials whose displacement would distort small meshes",
+              "enum": [
+                "original",
+                "bump"
+              ],
+              "title": "Displacement",
+              "type": "string"
+            },
+            "datablock": {
+              "anyOf": [
+                {
+                  "maxLength": 160,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Exact library name if multiple blocks exist",
+              "title": "Datablock"
+            },
+            "location": {
+              "default": [
+                0,
+                0,
+                0
+              ],
+              "description": "XYZ for models",
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "title": "Location",
+              "type": "array"
+            },
+            "rotation_z": {
+              "default": 0,
+              "description": "Degrees for model or HDRI",
+              "title": "Rotation Z",
+              "type": "number"
+            },
+            "scale": {
+              "default": 1,
+              "description": "Uniform model scale",
+              "exclusiveMinimum": 0,
+              "title": "Scale",
+              "type": "number"
+            },
+            "strength": {
+              "default": 1,
+              "description": "HDRI intensity",
+              "minimum": 0,
+              "title": "Strength",
+              "type": "number"
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "title": "Placement",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "pid": {
+          "exclusiveMinimum": 0,
+          "title": "Pid",
+          "type": "integer"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Placement"
+          },
+          "maxItems": 25,
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "pid",
+        "items"
+      ],
+      "title": "blendkit_import_liveArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false
+    }
+  }
+]

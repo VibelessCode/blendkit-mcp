@@ -1,0 +1,20 @@
+{
+  "name": "local-studio",
+  "interface": {
+    "displayName": "Local Studio"
+  },
+  "plugins": [
+    {
+      "name": "blendkit",
+      "source": {
+        "source": "local",
+        "path": "./plugins/blendkit"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    }
+  ]
+}
