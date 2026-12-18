@@ -1,0 +1,41 @@
+{
+  "manifest_version": "0.3",
+  "name": "blendkit",
+  "display_name": "Asset Bridge for Blendkit",
+  "version": "2.2.1",
+  "description": "Search the full Blendkit catalog, preview assets and place permitted downloads in Blender on Windows x64.",
+  "long_description": "Search the full catalog by default, including Full Plan assets covered by your subscription. Preview assets, check licenses, choose a resolution and place them in a new project or a running Blender scene. This independent integration uses the official Blendkit add-on for account access and downloads. Requires Blender with online access and the official Blendkit add-on enabled. Sign in inside Blender.",
+  "author": {
+    "name": "VibelessCode"
+  },
+  "homepage": "https://github.com/VibelessCode/blendkit-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VibelessCode/blendkit-mcp.git"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/blendkit-mcp.exe",
+    "mcp_config": {
+      "command": "${__dirname}/bin/blendkit-mcp.exe",
+      "args": []
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "win32"
+    ]
+  },
+  "keywords": [
+    "Blender",
+    "Blendkit",
+    "BlenderKit",
+    "3D",
+    "models",
+    "materials",
+    "HDRI",
+    "assets",
+    "node groups"
+  ]
+}

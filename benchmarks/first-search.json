@@ -1,0 +1,43 @@
+{
+  "median_ms": {
+    "before": 3328.94,
+    "now": 167.96
+  },
+  "first_tool_in_new_process": [
+    {
+      "kind": "material",
+      "q": "copper",
+      "before_ms": 3629.49,
+      "now_ms": 162.95,
+      "overlap": 6
+    },
+    {
+      "kind": "hdr",
+      "q": "daylight",
+      "now_ms": 148.28,
+      "before_ms": 3242.28,
+      "overlap": 6
+    },
+    {
+      "kind": "material",
+      "q": "hammered copper",
+      "before_ms": 3321.51,
+      "now_ms": 167.96,
+      "overlap": 6
+    },
+    {
+      "kind": "model",
+      "q": "granite rock",
+      "now_ms": 240.15,
+      "before_ms": 3605.3,
+      "overlap": 6
+    },
+    {
+      "kind": "material",
+      "q": "bronze",
+      "before_ms": 3328.94,
+      "now_ms": 178.77,
+      "overlap": 6
+    }
+  ]
+}

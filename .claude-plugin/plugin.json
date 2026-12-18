@@ -1,0 +1,29 @@
+{
+  "name": "blendkit",
+  "version": "2.2.1",
+  "description": "Search the full Blendkit catalog, preview assets and place permitted downloads in Blender on Windows x64.",
+  "author": {
+    "name": "VibelessCode"
+  },
+  "repository": "https://github.com/VibelessCode/blendkit-mcp",
+  "homepage": "https://github.com/VibelessCode/blendkit-mcp",
+  "keywords": [
+    "Blender",
+    "Blendkit",
+    "BlenderKit",
+    "3D",
+    "models",
+    "materials",
+    "HDRI",
+    "assets",
+    "node groups"
+  ],
+  "skills": "./plugins/blendkit/skills",
+  "mcpServers": {
+    "blendkit": {
+      "type": "stdio",
+      "command": "${CLAUDE_PLUGIN_ROOT}/plugins/blendkit/bin/blendkit-mcp.exe",
+      "args": []
+    }
+  }
+}

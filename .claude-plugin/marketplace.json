@@ -1,0 +1,16 @@
+{
+  "name": "vibelesscode-blendkit",
+  "owner": {
+    "name": "VibelessCode"
+  },
+  "metadata": {
+    "description": "Search the full Blendkit catalog, preview assets and place permitted downloads in Blender on Windows x64."
+  },
+  "plugins": [
+    {
+      "name": "blendkit",
+      "source": "./",
+      "description": "Search the full Blendkit catalog, preview assets and place permitted downloads in Blender on Windows x64."
+    }
+  ]
+}

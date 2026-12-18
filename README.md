@@ -1,12 +1,14 @@
 # Asset Bridge for Blendkit
 
-**[Download v2.2.1 for Windows x64](https://github.com/VibelessCode/blendkit-mcp/releases/download/v2.2.1/Blendkit-Plugin.zip)** · [Release notes and checksum](https://github.com/VibelessCode/blendkit-mcp/releases/tag/v2.2.1)
+**Windows x64 · v2.2.1 · 10 MCP tools**
 
-This independent local Codex plugin uses the official [Blendkit](https://www.blendkit.com/) Blender add-on. It searches the full catalog by default, including Full Plan assets covered by your subscription. Downloads respect the signed-in account's access. The plugin cannot purchase assets or change subscriptions.
+[Cursor ZIP](https://github.com/VibelessCode/blendkit-mcp/releases/download/v2.2.1/Blendkit-Cursor.zip) · [Claude Code](#claude-code) · [Claude Desktop](https://github.com/VibelessCode/blendkit-mcp/releases/download/v2.2.1/Blendkit-Desktop.mcpb) · [Codex ZIP](https://github.com/VibelessCode/blendkit-mcp/releases/download/v2.2.1/Blendkit-Plugin.zip) · [Benchmarks](benchmarks/README.md)
+
+This independent local plugin uses the official [Blendkit](https://www.blendkit.com/) Blender add-on. It searches the full catalog by default, including Full Plan assets covered by your subscription. Downloads respect the signed-in account's access. The plugin cannot purchase assets or change subscriptions.
 
 ## Try it
 
-In a new Codex conversation, select **Asset Bridge for Blendkit** or mention Blendkit in your request.
+Once installed, mention Blendkit in a new conversation.
 
 > Find three weathered copper materials, compare their previews and apply the best one to the vase in a copy of my Blender file. Use a 2K daylight HDRI from my Full Plan.
 
@@ -14,9 +16,33 @@ Use `blendkit_status` to check account access. To work on a saved project withou
 
 ## Install on Windows
 
-The ZIP includes a native Rust MCP server for Windows x64. Use a current Codex CLI and Blender with online access and the official Blendkit add-on enabled. Sign in within Blender. Set `BLENDER_PATH` only if Blender is outside the usual location. Blender runs the add-on and scene helper scripts in its built-in Python environment. No separate Python, uv or Rust installation is needed to run this package.
+Enable online access and the official Blendkit add-on in Blender, then sign in there. Set `BLENDER_PATH` only if Blender is outside the usual location. Blender runs the helper scripts with its built-in Python. All four integrations use the same native Rust server. No separate Python or Rust installation is needed. Choose one setup per client to avoid duplicate tools.
 
-Extract the ZIP into a permanent directory. In PowerShell, open the extracted directory containing this README. If the Local Studio marketplace is already registered at this location, skip the first command.
+### Cursor
+
+1. Download [Blendkit-Cursor.zip](https://github.com/VibelessCode/blendkit-mcp/releases/download/v2.2.1/Blendkit-Cursor.zip). Extract it and copy the enclosed `blendkit-mcp` folder into `%USERPROFILE%\.cursor\plugins\local`. Create the parent folders if necessary.
+2. Check that `%USERPROFILE%\.cursor\plugins\local\blendkit-mcp\.cursor-plugin\plugin.json` exists. Keep `mcp.json` and the `plugins` folder together at the same level as `.cursor-plugin`.
+3. Reload the Cursor window, enable the local MCP server if prompted and check for **10 tools**. Local imports must be allowed by your organization. See [Cursor's local plugin instructions](https://cursor.com/docs/plugins).
+
+### Claude Code
+
+Run this command in PowerShell with a current Claude Code CLI.
+
+```powershell
+claude plugin install blendkit --marketplace VibelessCode/blendkit-mcp
+```
+
+Alternatively, in Claude Code use `/plugin install blendkit --marketplace VibelessCode/blendkit-mcp`. Restart the session. Check `/mcp` for the connected server and use `/blendkit:blendkit` to invoke the skill. The [marketplace](.claude-plugin/marketplace.json) is hosted in this repository. See [Claude Code's plugin documentation](https://code.claude.com/docs/en/plugin-marketplaces).
+
+### Claude Desktop
+
+Download [Blendkit-Desktop.mcpb](https://github.com/VibelessCode/blendkit-mcp/releases/download/v2.2.1/Blendkit-Desktop.mcpb) and keep it packaged. In [Claude Desktop settings](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop), open **Desktop app → Extensions → Manage → Advanced settings → Install Extension** and select the file. Older versions list **Extensions** directly in Settings. This unsigned local extension provides the 10 MCP tools. The skill commands belong to Claude Code. Your organization may restrict local extensions.
+
+To check the installation, ask “Find three copper materials in Blendkit and show their previews.” The [release assets](https://github.com/VibelessCode/blendkit-mcp/releases/tag/v2.2.1) include SHA-256 digests for each download. To rebuild the Desktop bundle from the current repository, run `./desktop/pack.ps1` in PowerShell. The file goes into `desktop/dist/`.
+
+### Codex
+
+Extract the [Codex ZIP](https://github.com/VibelessCode/blendkit-mcp/releases/download/v2.2.1/Blendkit-Plugin.zip) into a permanent directory. In PowerShell, open the extracted directory containing this README. If the Local Studio marketplace is already registered at this location, skip the first command.
 
 ```powershell
 codex plugin marketplace add .
@@ -43,6 +69,10 @@ A public result with `can_download` set to `null` still belongs on the shortlist
 Search pages stay in memory for 30 seconds. Public previews and free asset details use the returned metadata immediately. Direct asset ID lookups can also use public metadata. The default local library can be listed without opening Blender. Build and import operations always confirm the configured library through Blender. The worker closes after 90 seconds of inactivity and sends no idle requests.
 
 ### First search measurements
+
+![Blendkit median first search fell from 3,328.94 ms to 167.96 ms after settings verification](benchmarks/first-search.png)
+
+[Per-query timings, Codex calls and earlier Python and Rust builds](benchmarks/README.md) · [Raw first-search data](benchmarks/first-search.json)
 
 Five searches in new MCP processes covered materials, HDRIs and models, with six results per request. In the Windows test, the previous 2.1.0 release took a median 3.33 seconds. The new public catalog path took 168 ms, after the initial settings check. All 30 asset IDs matched the signed-in results. Network and machine load affect timings.
 

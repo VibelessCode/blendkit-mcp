@@ -1,0 +1,56 @@
+{
+  "operations_ms": {
+    "1.0.2": {
+      "search_initial": 4682.04,
+      "search_repeat": 4598.76,
+      "details_initial": 4746.56,
+      "details_repeat": 4689.47,
+      "preview_initial": 4650.22,
+      "preview_repeat": 4683.88,
+      "local_initial": 3715.31,
+      "local_repeat": 14.41,
+      "unique_model": 4781.15,
+      "unique_hdr": 4706.27,
+      "unique_material": 4489.03,
+      "account": 4729.42
+    },
+    "1.1.0": {
+      "search_initial": 3402.06,
+      "search_repeat": 2.96,
+      "details_initial": 2.83,
+      "details_repeat": 2.59,
+      "preview_initial": 177.3,
+      "preview_repeat": 5.45,
+      "local_initial": 17.28,
+      "local_repeat": 3.04,
+      "unique_model": 227.68,
+      "unique_hdr": 274.57,
+      "unique_material": 261.94,
+      "account": 109.36
+    },
+    "2.1.0": {
+      "search_initial": 3422.26,
+      "search_repeat": 1.18,
+      "details_initial": 1.01,
+      "details_repeat": 0.88,
+      "preview_initial": 270.15,
+      "preview_repeat": 3.08,
+      "local_initial": 5.65,
+      "local_repeat": 1.22,
+      "unique_model": 784.49,
+      "unique_hdr": 252.03,
+      "unique_material": 211.93,
+      "account": 128.28
+    }
+  },
+  "four_previews_ms": {
+    "2.0.0": {
+      "initial": 1149.9,
+      "repeat": 12.8
+    },
+    "2.1.0": {
+      "initial": 287.0,
+      "repeat": 13.1
+    }
+  }
+}

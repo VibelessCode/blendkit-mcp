@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "blendkit": {
+      "type": "stdio",
+      "command": "./plugins/blendkit/bin/blendkit-mcp.exe",
+      "args": [],
+      "cwd": "${CURSOR_PLUGIN_ROOT}"
+    }
+  }
+}

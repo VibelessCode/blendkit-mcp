@@ -1,0 +1,44 @@
+{
+  "2.1.0": {
+    "tool_count": 10,
+    "measurements": {
+      "search": {
+        "first_ms": 3477.39,
+        "median_next_10_ms": 0.98
+      },
+      "details": {
+        "first_ms": 237.35,
+        "median_next_10_ms": 0.9
+      },
+      "preview": {
+        "first_ms": 165.84,
+        "median_next_10_ms": 4.34
+      },
+      "local": {
+        "first_ms": 6.71,
+        "median_next_10_ms": 1.32
+      }
+    }
+  },
+  "2.2.1": {
+    "tool_count": 10,
+    "measurements": {
+      "search": {
+        "first_ms": 164.07,
+        "median_next_10_ms": 0.74
+      },
+      "details": {
+        "first_ms": 87.95,
+        "median_next_10_ms": 0.62
+      },
+      "preview": {
+        "first_ms": 98.8,
+        "median_next_10_ms": 4.24
+      },
+      "local": {
+        "first_ms": 7.12,
+        "median_next_10_ms": 0.84
+      }
+    }
+  }
+}
